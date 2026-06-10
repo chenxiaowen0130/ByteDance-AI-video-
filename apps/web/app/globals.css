@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --color-studio-bg: #1a1a2e;
+  --color-studio-surface: #16213e;
+  --color-studio-border: #2a2a4a;
+  --color-studio-accent: #e94560;
+  --color-studio-text: #eaeaea;
+  --color-studio-muted: #8888aa;
+  --color-studio-track: #0f3460;
+  --color-studio-clip: #533483;
+  --color-studio-highlight: #e94560;
+}
+
+:root {
+  --studio-bg: #1a1a2e;
+  --studio-surface: #16213e;
+  --studio-border: #2a2a4a;
+  --studio-accent: #e94560;
+  --studio-text: #eaeaea;
+  --studio-muted: #8888aa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--studio-bg);
+  color: var(--studio-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow: hidden;
+}
+
+/* Custom scrollbar for timeline */
+.timeline-scrollbar::-webkit-scrollbar {
+  height: 8px;
+}
+.timeline-scrollbar::-webkit-scrollbar-track {
+  background: var(--studio-surface);
+}
+.timeline-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--studio-border);
+  border-radius: 4px;
+}
+.timeline-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--studio-muted);
+}
+
+/* Clip drag handles */
+.clip-handle {
+  position: absolute;
+  top: 0;
+  width: 6px;
+  height: 100%;
+  cursor: ew-resize;
+  z-index: 10;
+}
+.clip-handle-left { left: 0; }
+.clip-handle-right { right: 0; }
+
+/* Playhead */
+.playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--studio-accent);
+  z-index: 50;
+  pointer-events: none;
+}
+.playhead::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -5px;
+  width: 12px;
+  height: 12px;
+  background: var(--studio-accent);
+  border-radius: 50%;
+}

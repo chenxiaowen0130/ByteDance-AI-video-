@@ -1,0 +1,22 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "ignoreDeprecations": "5.0",
+    "paths": {
+      "@shared/*": ["../../packages/shared/src/*"],
+      "@ai/*": ["../../packages/ai/src/*"],
+      "@prompts/*": ["../../packages/prompts/src/*"],
+      "@agent-core/*": ["../../packages/agent-core/src/*"],
+      "@video-engine/*": ["../../packages/video-engine/src/*"],
+      "@ui/*": ["../../packages/ui/src/*"]
+    },
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "outDir": "./dist",
+    "rootDir": "./src"
+  },
+  "include": ["src"]
+}
+
+

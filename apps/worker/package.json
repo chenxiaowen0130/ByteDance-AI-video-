@@ -1,0 +1,26 @@
+{
+  "name": "worker",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "start": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "agent-core": "workspace:*",
+    "db": "workspace:*",
+    "queue": "workspace:*",
+    "shared": "workspace:*",
+    "storage": "workspace:*",
+    "video-engine": "workspace:*",
+    "volcengine": "workspace:*",
+    "job-processors": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.5.0"
+  }
+}

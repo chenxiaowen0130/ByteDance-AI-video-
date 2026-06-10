@@ -1,0 +1,31 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "jsx": "preserve",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowJs": true,
+    "noEmit": true,
+    "baseUrl": ".",
+    "ignoreDeprecations": "5.0",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@shared/*": ["../../packages/shared/src/*"],
+      "@agent-core/*": ["../../packages/agent-core/src/*"],
+      "@video-engine/*": ["../../packages/video-engine/src/*"],
+      "editor-core": ["../../packages/editor-core/src/index.ts"],
+      "agent-core": ["../../packages/agent-core/src/index.ts"],
+      "agent-core/client": ["../../packages/agent-core/src/client.ts"],
+      "video-engine": ["../../packages/video-engine/src/index.ts"]
+    },
+    "incremental": true,
+    "plugins": [{ "name": "next" }]
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts"
+  ],
+  "exclude": ["**/*.stories.tsx", "**/*.stories.ts", "node_modules"]
+}

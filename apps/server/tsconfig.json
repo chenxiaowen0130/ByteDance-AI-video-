@@ -1,0 +1,19 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "ignoreDeprecations": "5.0",
+    "paths": {
+      "@shared/*": ["../../packages/shared/src/*"],
+      "@agent-core/*": ["../../packages/agent-core/src/*"],
+      "@video-engine/*": ["../../packages/video-engine/src/*"]
+    },
+    "baseUrl": ".",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "outDir": "./dist",
+    "rootDir": "./src"
+  },
+  "include": ["src"]
+}
+
+

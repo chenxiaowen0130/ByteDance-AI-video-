@@ -1,0 +1,16 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^node -e \"console\\.log\\(require\\('c:/Users/20793/Desktop/aigc-commerce-video/node_modules/typescript/package\\.json'\\)\\.version\\)\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^npx tsc --noEmit --project packages/db/tsconfig\\.json 2>&1 \\| Select-Object -First 30$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^Set-Content -Path \"c:\\\\Users\\\\20793\\\\Desktop\\\\aigc-commerce-video\\\\packages\\\\db\\\\src\\\\client\\.ts\" -Value @'\nimport \\{ Pool \\} from 'pg';\nimport \\{ drizzle \\} from 'drizzle-orm/node-postgres';\nimport \\* as schema from '\\./schema';\n\nconst DATABASE_URL = process\\.env\\.DATABASE_URL;\nif \\(!DATABASE_URL\\) \\{\n  throw new Error\\(\n    '\\[db\\] DATABASE_URL is required\\. Set it to a PostgreSQL connection string, e\\.g\\.:\\\\n' \\+\n    '  postgresql://user:password@localhost:5432/aigc_commerce',\n  \\);\n\\}\n\nexport const pool = new Pool\\(\\{\n  connectionString: DATABASE_URL,\n  max: parseInt\\(process\\.env\\.DATABASE_POOL_SIZE \\?\\? '10', 10\\),\n  idleTimeoutMillis: 30_000,\n  connectionTimeoutMillis: 5_000,\n\\}\\);\n\nexport const db = drizzle\\(pool, \\{ schema \\}\\);\nexport type Db = typeof db;\n\n/\\*\\* Initialize DB by running pending drizzle-kit migrations\\. \\*/\nexport async function initDb\\(\\): Promise<void> \\{\n  const \\{ runMigrations \\} = await import\\('\\./migrate'\\);\n  await runMigrations\\(\\);\n\\}\n'@$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}

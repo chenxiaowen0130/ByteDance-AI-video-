@@ -1,0 +1,154 @@
+services:
+  # ── Reverse proxy / load balancer ────────────────────────
+  # (uncomment for production — maps :80 → server:3001 and web:3000)
+  # nginx:
+  #   image: nginx:alpine
+  #   ports:
+  #     - '80:80'
+  #   volumes:
+  #     - ./nginx.conf:/etc/nginx/nginx.conf:ro
+  #   depends_on:
+  #     - server
+  #     - web
+
+  # ── API server ────────────────────────────────────────────
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runner
+    ports:
+      - '${PORT:-3001}:3001'
+    environment:
+      - NODE_ENV=${NODE_ENV:-development}
+      - PORT=3001
+      - DATABASE_URL=postgresql://${PG_USER:-aigc}:${PG_PASSWORD:-aigc_dev}@postgres:5432/${PG_DB:-aigc_commerce}
+      - DATA_DIR=/app/data
+      - VOLC_API_KEY=${VOLC_API_KEY:-}
+      - VOLC_ACCESS_KEY_ID=${VOLC_ACCESS_KEY_ID:-}
+      - VOLC_SECRET_ACCESS_KEY=${VOLC_SECRET_ACCESS_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - EMBEDDING_API_KEY=${EMBEDDING_API_KEY:-}
+      - EMBEDDING_BASE_URL=${EMBEDDING_BASE_URL:-}
+      - FRONTEND_ORIGIN=${FRONTEND_ORIGIN:-http://localhost:3000}
+      - LLM_PROVIDER=${LLM_PROVIDER:-mock}
+      - QUEUE_ADAPTER=${QUEUE_ADAPTER:-memory}
+      - REDIS_URL=${REDIS_URL:-redis://redis:6379}
+      - JWT_SECRET=${JWT_SECRET:-change-me-in-production}
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+    volumes:
+      - server_data:/app/data
+      - render_output:/app/output/renders
+    depends_on:
+      - postgres
+      - redis
+    restart: unless-stopped
+
+  # ── Background worker ─────────────────────────────────────
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: worker-runner
+    environment:
+      - NODE_ENV=${NODE_ENV:-development}
+      - DATABASE_URL=postgresql://${PG_USER:-aigc}:${PG_PASSWORD:-aigc_dev}@postgres:5432/${PG_DB:-aigc_commerce}
+      - DATA_DIR=/app/data
+      - VOLC_API_KEY=${VOLC_API_KEY:-}
+      - QUEUE_ADAPTER=${QUEUE_ADAPTER:-memory}
+      - REDIS_URL=${REDIS_URL:-redis://redis:6379}
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      # LLM — must mirror server so the worker can call the LLM when processing jobs
+      - LLM_PROVIDER=${LLM_PROVIDER:-mock}
+      - LLM_MODEL_NAME=${LLM_MODEL_NAME:-doubao-pro-32k}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - OPENAI_BASE_URL=${OPENAI_BASE_URL:-}
+      # Auth — needed if the worker validates JWTs internally
+      - JWT_SECRET=${JWT_SECRET:-change-me-in-production}
+    volumes:
+      - server_data:/app/data
+      - render_output:/app/output/renders
+    depends_on:
+      - postgres
+      - redis
+    restart: unless-stopped
+
+  # ── Dedicated render worker (WORKER_TYPE=render) ──────────
+  # Handles only heavy Remotion renders with concurrency=1.
+  # Scale separately from light workers to avoid starving other jobs.
+  render-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: worker-runner
+    environment:
+      - NODE_ENV=${NODE_ENV:-development}
+      - WORKER_TYPE=render
+      - DATABASE_URL=postgresql://${PG_USER:-aigc}:${PG_PASSWORD:-aigc_dev}@postgres:5432/${PG_DB:-aigc_commerce}
+      - DATA_DIR=/app/data
+      - QUEUE_ADAPTER=${QUEUE_ADAPTER:-memory}
+      - REDIS_URL=${REDIS_URL:-redis://redis:6379}
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - LLM_PROVIDER=${LLM_PROVIDER:-mock}
+      - JWT_SECRET=${JWT_SECRET:-change-me-in-production}
+      # Optional S3 storage for rendered output
+      - S3_BUCKET=${S3_BUCKET:-}
+      - S3_REGION=${S3_REGION:-}
+      - S3_ACCESS_KEY_ID=${S3_ACCESS_KEY_ID:-}
+      - S3_SECRET_ACCESS_KEY=${S3_SECRET_ACCESS_KEY:-}
+      - S3_ENDPOINT=${S3_ENDPOINT:-}
+    volumes:
+      - render_output:/app/output/renders
+    depends_on:
+      - postgres
+      - redis
+    restart: unless-stopped
+
+  # ── Frontend (Next.js) ────────────────────────────────────
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: web-runner
+    ports:
+      - '${WEB_PORT:-3000}:3000'
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://server:3001}
+    depends_on:
+      - server
+    restart: unless-stopped
+
+  # ── PostgreSQL (primary database + pgvector) ──────────────
+  postgres:
+    image: pgvector/pgvector:pg16
+    ports:
+      - '${PG_PORT:-5432}:5432'
+    environment:
+      - POSTGRES_USER=${PG_USER:-aigc}
+      - POSTGRES_PASSWORD=${PG_PASSWORD:-aigc_dev}
+      - POSTGRES_DB=${PG_DB:-aigc_commerce}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "aigc", "-d", "aigc_commerce"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # ── Redis (for BullMQ queue) ──────────────────────────────
+  redis:
+    image: redis:7-alpine
+    ports:
+      - '${REDIS_PORT:-6379}:6379'
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+
+volumes:
+  server_data:
+  pg_data:
+  redis_data:
+  render_output:

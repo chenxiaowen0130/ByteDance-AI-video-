@@ -1,0 +1,15 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# ── Lint staged files ────────────────────────────────────────
+npx lint-staged
+
+# ── Secrets detection ────────────────────────────────────────
+# Run with gitleaks if installed (brew install gitleaks)
+# Uncomment when available:
+# gitleaks detect --staged --no-banner 2>/dev/null || {
+#   echo ""
+#   echo "⚠️  Secrets detected in staged changes. Review before committing."
+#   echo "   Run: gitleaks detect --staged --verbose"
+#   exit 1
+# }

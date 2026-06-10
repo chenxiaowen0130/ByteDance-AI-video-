@@ -1,0 +1,48 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm add *)",
+      "Bash(cat .npmrc)",
+      "Bash(cat .pnpmrc)",
+      "Bash(pnpm config *)",
+      "Bash(npx -y patch-package @rspack/binding)",
+      "Bash(echo \"exit: $?\")",
+      "Bash([ ! -f \"$BINDING_DIR/$f\" ])",
+      "Bash(touch c:/Users/20793/Desktop/aigc-commerce-video/node_modules/.pnpm/@rspack+binding@1.7.6/node_modules/@rspack/binding/__TRACKED_VAR__)",
+      "Bash(rm -rf node_modules/.turbo)",
+      "Bash(pnpm dev *)",
+      "Bash(rm -f \"c:/Users/20793/Desktop/aigc-commerce-video/node_modules/.pnpm/@rspack+binding@1.7.6/node_modules/@rspack/binding/\"*.node)",
+      "Bash(rm -rf dist)",
+      "Bash(rm -f \"c:/Users/20793/Desktop/aigc-commerce-video/node_modules/.pnpm/@rspack+binding@1.7.6/node_modules/@rspack/binding/\"rspack.*.node 2>/dev/null && echo \"All .node files removed from pnpm store\")",
+      "Bash(cp \"c:/Users/20793/Desktop/aigc-commerce-video/node_modules/@rspack/binding-win32-x64-msvc/rspack.win32-x64-msvc.node\" \"c:/Users/20793/Desktop/aigc-commerce-video/node_modules/.pnpm/@rspack+binding@1.7.6/node_modules/@rspack/binding/rspack.win32-x64-msvc.node\")",
+      "Bash(BINDING_DIR=\"c:/Users/20793/Desktop/aigc-commerce-video/node_modules/.pnpm/@rspack+binding@1.7.6/node_modules/@rspack/binding\" && rm -f \"$BINDING_DIR\"/rspack.*.node && cp \"c:/Users/20793/Desktop/aigc-commerce-video/node_modules/@rspack/binding-win32-x64-msvc/rspack.win32-x64-msvc.node\" \"$BINDING_DIR/rspack.win32-x64-msvc.node\" && ls \"$BINDING_DIR\"/*.node 2>/dev/null)",
+      "Bash(cd c:/Users/20793/Desktop/aigc-commerce-video && pnpm dev > /tmp/pnpm-dev-output.txt 2>&1 & *)",
+      "Read(//tmp/**)",
+      "Bash(curl -s http://localhost:3001/api/health)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3003)",
+      "Bash(pnpm install *)",
+      "Bash(pkill -f \"pnpm dev\")",
+      "Bash(pkill -f \"turbo dev\")",
+      "Bash(pkill -f \"turbo\")",
+      "Bash(pkill -f \"tsx\")",
+      "Bash(pkill -f \"next\")",
+      "Bash(echo \"Dev started, PID: $!\")",
+      "Bash(curl -s -o /dev/null -w \"Web status: %{http_code}\\\\n\" http://localhost:3002)",
+      "Bash(pkill -f \"tsx watch\")",
+      "Bash(pkill -f \"next dev\")",
+      "Bash(grep -c \"AI Video\" /tmp/dev-output3.txt)",
+      "Bash(grep \"Ready\\\\|Local:\" /tmp/dev-output3.txt)",
+      "Bash(grep -c \"Error\\\\|Cannot find\\\\|MODULE\" /tmp/dev-output3.txt)",
+      "Bash(node -e \"const m = require\\('agent-core'\\); console.log\\('Loaded:', Object.keys\\(m\\)\\)\")",
+      "Bash(curl -s -o /dev/null -w \"Web: %{http_code}\\\\n\" http://localhost:3000)",
+      "Bash(netstat -ano)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000)",
+      "Bash(curl -s -o NUL -w \"%{http_code}\" http://localhost:3000)",
+      "Bash(tasklist)",
+      "Bash(powershell -Command \"Get-NetTCPConnection -LocalPort 3000 -ErrorAction SilentlyContinue | Select-Object LocalPort, State, OwningProcess\")"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\20793\\Desktop\\aigc-commerce-video\\node_modules\\.pnpm\\@rspack+binding@1.7.6\\node_modules\\@rspack\\binding"
+    ]
+  }
+}
